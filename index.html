@@ -1849,6 +1849,47 @@ section[id], [id] { scroll-margin-top: 112px; }
   section[id], [id] { scroll-margin-top:82px; }
 }
 
+
+/* CLIENT TESTIMONIALS */
+.testimonial-section { background: var(--bg); }
+.testimonial-shell { max-width: 900px; margin: 0 auto; }
+.testimonial-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  padding: clamp(1.5rem, 4vw, 3rem);
+  box-shadow: 0 12px 32px rgba(15,23,42,.06);
+  min-height: 280px;
+}
+.testimonial-mark { color: var(--accent); font-family: Georgia,serif; font-size: 4rem; line-height: .7; }
+.testimonial-copy { color: var(--muted); font-size: 1rem; line-height: 1.85; }
+.testimonial-copy p { margin: 0 0 1rem; }
+.testimonial-author { display:flex; align-items:center; gap:.9rem; margin-top:1.6rem; }
+.testimonial-avatar {
+  width:48px; height:48px; border-radius:50%; display:flex; align-items:center;
+  justify-content:center; background:var(--soft-accent); color:var(--accent); font-weight:700;
+}
+.testimonial-author strong { display:block; color:var(--text); }
+.testimonial-author span { display:block; color:var(--muted); font-size:.88rem; }
+.testimonial-slide { display:none; }
+.testimonial-slide.is-active { display:block; animation:testimonialFade .35s ease; }
+.testimonial-controls { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:1.25rem; }
+.testimonial-arrow {
+  border:1px solid var(--border); background:var(--surface); color:var(--text);
+  border-radius:999px; padding:.65rem 1.1rem; cursor:pointer; font:inherit;
+}
+.testimonial-arrow:hover { border-color:var(--accent); color:var(--accent); }
+.testimonial-dots { display:flex; justify-content:center; gap:.55rem; }
+.testimonial-dot { width:10px; height:10px; border:0; border-radius:50%; background:var(--border); padding:0; cursor:pointer; }
+.testimonial-dot.is-active { background:var(--accent); transform:scale(1.2); }
+@keyframes testimonialFade { from {opacity:.35; transform:translateY(5px)} to {opacity:1; transform:translateY(0)} }
+@media (max-width:600px) {
+  .testimonial-card { min-height:0; }
+  .testimonial-controls { gap:.5rem; }
+  .testimonial-arrow { padding:.55rem .8rem; font-size:.9rem; }
+}
+
 </style>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -2134,6 +2175,68 @@ section[id], [id] { scroll-margin-top: 112px; }
         <h3>Process & SOP Optimization</h3>
         <p>Workflow mapping, SOP creation, documentation, process improvement, task organization, and operational system cleanup.</p>
       </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- CLIENT FEEDBACK -->
+<section id="client-feedback" class="testimonial-section">
+  <div class="container testimonial-shell">
+    <div class="about-header">
+      <span class="section-label">Client Feedback</span>
+      <h2>Kind words from the people I've worked with.</h2>
+      <p>I'm grateful for the trust, collaboration, and opportunities to contribute to each team.</p>
+    </div>
+
+    <div class="testimonial-card" aria-live="polite">
+      <article class="testimonial-slide is-active" data-testimonial="0">
+        <div class="testimonial-mark" aria-hidden="true">“</div>
+        <div class="testimonial-copy">
+          <p>I had the pleasure of working with Ricca as our Virtual Assistant and Transaction Coordinator.</p>
+          <p>What I appreciated most about Ricca was her honesty, integrity, and willingness to learn. She was always open to learning new tools and systems, adapting to our processes, and taking on new responsibilities.</p>
+          <p>She provided support in transaction coordination, including preparing and organizing documents, assisting with offers and submissions, monitoring escrow timelines and deadlines, tracking compliance requirements, and coordinating outstanding paperwork. She also supported our administrative operations, CRM management, and marketing efforts.</p>
+          <p>Ricca demonstrated the ability to work independently, manage multiple tasks, and provide support across different areas of our business. She was a dependable and valuable part of our team, and I would gladly recommend her to any real estate professional looking for an honest, adaptable, and resourceful team member.</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">M</div>
+          <div><strong>Mary</strong><span>Real Estate Agent · KW Riverside</span></div>
+        </div>
+      </article>
+
+      <article class="testimonial-slide" data-testimonial="1">
+        <div class="testimonial-mark" aria-hidden="true">“</div>
+        <div class="testimonial-copy">
+          <p>Ricca has been lovely to work with. I really enjoy her enthusiasm and the initiative she brings to the table. She is proactive, kind, and not afraid to ask questions or seek answers. I love having Ricca a part of my team.</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">S</div>
+          <div><strong>Shae</strong><span>Real Estate Agent</span></div>
+        </div>
+      </article>
+
+      <article class="testimonial-slide" data-testimonial="2">
+        <div class="testimonial-mark" aria-hidden="true">“</div>
+        <div class="testimonial-copy">
+          <p>It has truly been a pleasure working with Ricca, and I’m very grateful for everything she did for our team.</p>
+          <p>I especially want to thank her for all her help during my very first transaction with Michelle and José. Her support meant so much to me during that time. She was a great help and made my work and the entire process much easier. I will always remember and appreciate that.</p>
+          <p>Ricca will definitely be missed. I truly hope our paths cross again and that we have the opportunity to work together in the future. I wish her nothing but the best in whatever comes next.</p>
+        </div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar" aria-hidden="true">O</div>
+          <div><strong>Orietta</strong><span>Real Estate Agent</span></div>
+        </div>
+      </article>
+    </div>
+
+    <div class="testimonial-controls" aria-label="Testimonial navigation">
+      <button class="testimonial-arrow" type="button" id="testimonial-prev" aria-label="Previous testimonial">← Previous</button>
+      <div class="testimonial-dots">
+        <button class="testimonial-dot is-active" type="button" data-testimonial-dot="0" aria-label="Show Mary’s testimonial"></button>
+        <button class="testimonial-dot" type="button" data-testimonial-dot="1" aria-label="Show Shae’s testimonial"></button>
+        <button class="testimonial-dot" type="button" data-testimonial-dot="2" aria-label="Show Orietta’s testimonial"></button>
+      </div>
+      <button class="testimonial-arrow" type="button" id="testimonial-next" aria-label="Next testimonial">Next →</button>
     </div>
   </div>
 </section>
@@ -2659,5 +2762,42 @@ function closeExploreMenu() {
 document.addEventListener('keydown', function(e) { if (e.key === 'Escape') closeExploreMenu(); });
 </script>
 
+<script>
+// CLIENT TESTIMONIAL SLIDESHOW
+(() => {
+  const slides = Array.from(document.querySelectorAll('.testimonial-slide'));
+  const dots = Array.from(document.querySelectorAll('.testimonial-dot'));
+  const previous = document.getElementById('testimonial-prev');
+  const next = document.getElementById('testimonial-next');
+  if (!slides.length || !dots.length) return;
+
+  let active = 0;
+  let timer;
+
+  function showTestimonial(index) {
+    active = (index + slides.length) % slides.length;
+    slides.forEach((slide, i) => {
+      slide.classList.toggle('is-active', i === active);
+      slide.setAttribute('aria-hidden', String(i !== active));
+    });
+    dots.forEach((dot, i) => {
+      dot.classList.toggle('is-active', i === active);
+      dot.setAttribute('aria-pressed', String(i === active));
+    });
+  }
+
+  function restartTimer() {
+    window.clearInterval(timer);
+    timer = window.setInterval(() => showTestimonial(active + 1), 10000);
+  }
+
+  previous?.addEventListener('click', () => { showTestimonial(active - 1); restartTimer(); });
+  next?.addEventListener('click', () => { showTestimonial(active + 1); restartTimer(); });
+  dots.forEach((dot, i) => dot.addEventListener('click', () => { showTestimonial(i); restartTimer(); }));
+
+  showTestimonial(0);
+  restartTimer();
+})();
+</script>
 </body>
 </html>
